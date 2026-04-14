@@ -45,7 +45,9 @@ public class NominaController implements Initializable {
     private TableColumn<Empleado, Double> colPagoXHora;
     @FXML
     private TableColumn<Empleado, Double> colSalarioNeto;
-
+    @FXML
+    private Button btnEditar;
+    private Empleado empleadoEnEdicion = null;
     /*
      *Lista observable que almacena los empleados
      */
@@ -77,22 +79,38 @@ public class NominaController implements Initializable {
         //Asignar la lista al TableView
         tblListaDeEmpleados.setItems(listaEmpleados);
     }
-
+    
     @FXML
     protected void onAgregarEmpleadoButtonClick() {
-        //Obtenemos datos capturados
+
         String matricula = txtMatricula.getText();
         String nombre = txtNombre.getText();
         String apellidos = txtApellidos.getText();
         String puesto = cboPuesto.getValue();
         double horasTrabajadas = Double.parseDouble(txtHorasTrabajadas.getText());
 
-        //Cunado se le paga por hora
         double pagoXHora = 800.0;
 
-        //Creamos el objeto
-        Empleado empleado = new Empleado(matricula, nombre, apellidos, puesto, horasTrabajadas, pagoXHora);
-        listaEmpleados.add(empleado);
+        if (empleadoEnEdicion == null) {
+            //Crear el objeto
+            Empleado empleado = new Empleado(matricula, nombre, apellidos, puesto, horasTrabajadas, pagoXHora);
+            listaEmpleados.add(empleado);
+
+        } else {
+            // EDITAR EMPLEADO EXISTENTE 
+            empleadoEnEdicion.setNombre(nombre);
+            empleadoEnEdicion.setApellidos(apellidos);
+            empleadoEnEdicion.setPuesto(puesto);
+            empleadoEnEdicion.setHorasTrabajadas(horasTrabajadas);
+
+            // Refrescar tabla
+            tblListaDeEmpleados.refresh();
+
+            // Salir de modo edición
+            empleadoEnEdicion = null;
+            txtMatricula.setDisable(false);
+        }
+
     }
 
     @FXML
@@ -183,5 +201,28 @@ public class NominaController implements Initializable {
     protected void onMostrarTodosButtonClick() {
         txtBuscar.clear();
         tblListaDeEmpleados.setItems(listaEmpleados);
+    }
+
+    @FXML
+    protected void onEditarButtonClick() {
+
+        Empleado seleccionado = tblListaDeEmpleados.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setContentText("Selecciona un empleado para editar");
+            alert.showAndWait();
+            return;
+        }
+
+        empleadoEnEdicion = seleccionado;
+
+        txtMatricula.setText(seleccionado.getMatricula());
+        txtNombre.setText(seleccionado.getNombre());
+        txtApellidos.setText(seleccionado.getApellidos());
+        txtHorasTrabajadas.setText(String.valueOf(seleccionado.getHorasTrabajadas()));
+        cboPuesto.setValue(seleccionado.getPuesto());
+
+        txtMatricula.setDisable(true);
     }
 }

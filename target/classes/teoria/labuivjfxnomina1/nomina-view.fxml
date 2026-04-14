@@ -29,6 +29,7 @@
                 </TableView>
             <Button fx:id="btnEliminar" layoutX="665.0" layoutY="185.0" mnemonicParsing="false" onAction="#onEliminarEmpleadoButtonClick" text="Eliminar" />
             <Button fx:id="btnMostrarTodos" layoutX="55.0" layoutY="185.0" mnemonicParsing="false" onAction="#onMostrarTodosButtonClick" text="Mostrar Todos" />
+            <Button fx:id="btnEditar" layoutX="580.0" layoutY="185.0" mnemonicParsing="false" onAction="#onEditarButtonClick" prefHeight="25.0" prefWidth="58.0" text="Editar" />
             </children>
         </Pane>
         <!-- Primer Panel: Captura de datos -->
